@@ -55,9 +55,9 @@ jobs:
 
       - name: Generate, validate, and test outputs
         env:
-          CHECK_APIS_VALUE: https://proxyip-check.roxyeeer.eu.cc/check
+          CHECK_APIS: https://proxyip-check.roxyeeer.eu.cc/check
         run: |
-          CHECK_APIS="$CHECK_APIS_VALUE" python3 build_dataset.py
+          python3 build_dataset.py
           python3 scripts/validate_outputs.py
           python3 -m unittest discover -s tests
 
