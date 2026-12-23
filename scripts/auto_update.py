@@ -144,7 +144,7 @@ def main() -> None:
     # 先部署：wrangler/Node 等环境问题在写线上数据之前就暴露，避免线上已更新但 state 未提交。
     # KV / DNS 各自记录失败、不互相连坐：2026-12-22 一轮 KV 写 best_txt 时
     # Cloudflare 回 502，旧顺序下 DNS 同步和 state 提交全被跳过。
-    run([wrangler_cmd(), "deploy"])
+    run([wrangler_cmd(), "deploy"]) if os.environ.get("PROXYIP_SKIP_DEPLOY") != "1" else print("Skipping wrangler deploy because PROXYIP_SKIP_DEPLOY=1", flush=True)
     sync_results = [
         result
         for result in (
