@@ -59,7 +59,7 @@ CHECK_APIS = [
     u.strip()
     for u in os.environ.get(
         "CHECK_APIS",
-        "https://check.proxyip.cmliussss.net/check,https://api.check.proxyip.cmliussss.net/check",
+        "https://proxyip-check.roxyeeer.eu.cc/check",
     ).split(",")
     if u.strip()
 ]
