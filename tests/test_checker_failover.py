@@ -58,7 +58,7 @@ class CheckerFailoverTests(unittest.TestCase):
 
     def test_default_checkers_prefer_working_host_and_drop_090227(self):
         """default checkers prefer working host and drop 090227."""
-        self.assertEqual(bd.CHECK_APIS[0], "https://check.proxyip.cmliussss.net/check")
+        self.assertEqual(bd.CHECK_APIS[0], "https://proxyip-check.roxyeeer.eu.cc/check")
         self.assertFalse(any("090227" in u for u in bd.CHECK_APIS))
 
     def test_run_checks_collects_every_ip(self):
