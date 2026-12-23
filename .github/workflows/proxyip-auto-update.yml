@@ -19,9 +19,12 @@ jobs:
     timeout-minutes: 45
     env:
       # Account ID 不是密钥；API Token 必须只放在 GitHub Secret 中。
-      CLOUDFLARE_ACCOUNT_ID: 7a008dc2b0c06b522b5a1aed2b628755
+      CLOUDFLARE_ACCOUNT_ID: 6b3194491569de606e65bba45ff60fd0
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      PROXYIP_HMAC_SECRET: ${{ secrets.PROXYIP_HMAC_SECRET }}
+      PROXYIP_LIST_DOMAIN: https://cf-proxyip-us.roxyeeer.eu.cc
+      PROXYIP_RECORD_NAME: proxyip.roxyeeer.eu.cc
+      PROXYIP_ZONE_NAME: roxyeeer.eu.cc
+      PROXYIP_SKIP_DEPLOY: "1"
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Checkout
@@ -52,10 +55,7 @@ jobs:
 
       - name: Generate, validate, and test outputs
         env:
-          # 表达式放环境变量、不直接插进 shell：值经 ${{ }} 传入环境是数据不是脚本，
-          # 再以 CHECK_APIS="$CHECK_APIS_VALUE" 只赋给 build_dataset.py 这一行；
-          # 既防 $(...) 注入，测试步骤也不继承 CHECK_APIS。
-          CHECK_APIS_VALUE: ${{ secrets.CHECK_APIS != '' && secrets.CHECK_APIS || 'https://check.proxyip.cmliussss.net/check,https://api.check.proxyip.cmliussss.net/check' }}
+          CHECK_APIS_VALUE: https://proxyip-check.roxyeeer.eu.cc/check
         run: |
           CHECK_APIS="$CHECK_APIS_VALUE" python3 build_dataset.py
           python3 scripts/validate_outputs.py
