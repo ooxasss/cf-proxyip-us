@@ -1,4 +1,5 @@
-"""auto_update.py / audit.py / sync_kv.py 共用的小工具，避免多份实现慢慢走样。"""
+"""scripts/ 共享的常量与小工具。"""
+
 from __future__ import annotations
 
 import hashlib
@@ -13,14 +14,16 @@ from pathlib import Path
 from urllib.request import HTTPCookieProcessor, Request, build_opener, urlopen
 
 ROOT = Path(__file__).resolve().parent.parent
-LIST_DOMAIN = os.environ.get("PROXYIP_LIST_DOMAIN", "https://list.leilaomi.cc.cd").rstrip("/")
-PROXY_DOMAIN = os.environ.get("PROXYIP_RECORD_NAME", "proxyip.leilaomi.cc.cd")
+LIST_DOMAIN = os.environ.get("PROXYIP_LIST_DOMAIN", "https://cf-proxyip-us.roxyeeer.eu.cc").rstrip("/")
+PROXY_DOMAIN = os.environ.get("PROXYIP_RECORD_NAME", "proxyip.roxyeeer.eu.cc")
 USER_AGENT = "Mozilla/5.0 ProxyIPAutomation"
 
 
 def wrangler_cmd() -> str:
     """优先用仓库 node_modules/.bin 里按 package-lock 锁定的 wrangler。
-    shutil.which 在 Windows 上会按 PATHEXT 解析出 wrangler.cmd，subprocess 直接传 "wrangler" 解析不到。"""
+
+    shutil.which 在 Windows 上会按 PATHEXT 解析出 wrangler.cmd，subprocess 直接传 "wrangler" 解析不到。
+    """
     local_bin = ROOT / "node_modules" / ".bin"
     return shutil.which("wrangler", path=str(local_bin)) or shutil.which("wrangler") or "wrangler"
 
@@ -40,7 +43,6 @@ def hmac_token() -> str:
     if secret:
         date_str = time.strftime("%Y%m%d", time.gmtime())
         return f"{date_str}-{hmac.new(secret.encode(), date_str.encode(), hashlib.sha256).hexdigest()}"
-
     jar = CookieJar()
     opener = build_opener(HTTPCookieProcessor(jar))
     opener.open(Request(f"{LIST_DOMAIN}/", headers={"User-Agent": USER_AGENT}), timeout=30).read()
