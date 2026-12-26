@@ -1,21 +1,21 @@
 {
   "current": {
     "ip": "51.81.209.10",
-    "latency_ms": 165,
-    "rtt_p50_ms": 165,
-    "rtt_jitter_ms": 27,
+    "latency_ms": 37,
+    "rtt_p50_ms": 37,
+    "rtt_jitter_ms": 13,
     "rtt_samples": 3,
     "rtt_ok": true,
-    "api_latency_ms": 524,
-    "throughput_mbps": 10.784,
-    "eff_throughput_mbps": 10.784,
+    "api_latency_ms": 364,
+    "throughput_mbps": 19.754,
+    "eff_throughput_mbps": 19.754,
     "throughput_source": "measured",
     "local_rtt_p50_ms": null,
     "stability": {
       "check_count": 56,
       "success_rate_7d": 1.0,
       "effective_success_rate": 1.0,
-      "avg_latency_ms_recent": 117.12,
+      "avg_latency_ms_recent": 127.62,
       "gate_ok": true,
       "cold_start": false
     },
@@ -27,7 +27,7 @@
     "source_domains": [],
     "source_type": null,
     "source_count": 1,
-    "stable_score": 998833,
+    "stable_score": 999361,
     "verification_method": "cmliu",
     "selection_reason": "kept_current_ip_still_healthy",
     "risk": {
@@ -41,7 +41,7 @@
       "city": "Hillsboro",
       "candidate_colo": null,
       "exit_colo": null,
-      "penalty": 1167.4042136498517
+      "penalty": 639.1270497114508
     }
   },
   "state": {
@@ -50,8 +50,8 @@
     "failure_count": 0,
     "first_selected_at": "2026-10-03T20:18:58.259569+00:00",
     "last_switch_at": "2026-10-03T20:18:58.259569+00:00",
-    "last_success_at": "2026-12-26T17:45:15.031344+00:00",
-    "last_checked_at": "2026-12-26T17:45:15.031344+00:00",
+    "last_success_at": "2026-12-26T22:01:27.504106+00:00",
+    "last_checked_at": "2026-12-26T22:01:27.504106+00:00",
     "last_error": null,
     "failover_threshold": 2,
     "previous_ip": "43.170.25.96",
