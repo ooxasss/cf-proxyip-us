@@ -1,12 +1,12 @@
 {
   "current_ip": "51.81.209.10",
-  "status": "degraded",
-  "failure_count": 1,
+  "status": "healthy",
+  "failure_count": 0,
   "first_selected_at": "2026-10-03T20:18:58.259569+00:00",
   "last_switch_at": "2026-10-03T20:18:58.259569+00:00",
-  "last_success_at": "2027-01-01T23:50:45.462277+00:00",
-  "last_checked_at": "2027-01-02T06:43:44.700082+00:00",
-  "last_error": "current ip failed validation",
+  "last_success_at": "2027-01-02T16:25:54.761187+00:00",
+  "last_checked_at": "2027-01-02T16:25:54.761187+00:00",
+  "last_error": null,
   "failover_threshold": 2,
   "previous_ip": "43.170.25.96",
   "quality_threshold": {
